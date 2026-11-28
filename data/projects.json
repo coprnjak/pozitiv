@@ -130,12 +130,13 @@
     "category": "portraits",
     "year": "2024.-2026.",
     "client": "SDF",
-    "text": "Portrati za magazin Nada: Agata Lučić, Dimitrije Dimitrijević, Ebtehaj Navaey, Goran Pećanac, Ivana Simić Bodrožić, Jagna Pogačnik, Nenad Kovačić, Sanja Sarnavka, Silvija Šeparović, Sofija Pašalić, Tanja Jurin, Inia Herenčić.",
+    "text": "Portreti za magazin Nada.",
     "photos": [
       "/images/dsf0773.jpg",
       "/images/dsf0808.jpg",
       "/images/dsf0672.jpg",
       "/images/dsf8497.jpg",
+      "/images/dsf8531-1.jpg",
       "/images/dsf1785.jpg",
       "/images/dsf0663.jpg",
       "/images/dsf0614.jpg",
@@ -143,7 +144,6 @@
       "/images/dsf0402-1.jpg",
       "/images/dsf9915.jpg",
       "/images/dsf9884.jpg",
-      "/images/dsf8531-1.jpg",
       "/images/dsf1307.jpg",
       "/images/dsf0967.jpg",
       "/images/dsf2954.jpg",
@@ -160,6 +160,7 @@
       "/images/ddimitrijevic-2-of-10.jpg",
       "/images/dsf4624-1.jpg",
       "/images/dsf5032.jpg"
-    ]
+    ],
+    "captions": "Nenad Kovačić\nNenad Kovačić\nNenad Kovačić\nIvana Simić Bodrožić\nIvana Simić Bodrožić\nSanja Sarnavka\nTanja Jurin\nTanja Jurin\nTanja Jurin\nSilvija Šeparović\nSilvija Šeparović\nSilvija Šeparović\nGoran Pećanac\nGoran Pećanac\nSofija Pašalić\nSofija Pašalić\nSofija Pašalić\nAgata Lučić\nAgata Lučić\nAgata Lučić\nJagna Pogačnik\nJagna Pogačnik\nEbtehaj Navaey\nEbtehaj Navaey\nDimitrije Dimitrijević\nDimitrije Dimitrijević\nInia Herenčić\nInia Herenčić\n"
   }
 ]
