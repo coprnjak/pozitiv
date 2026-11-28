@@ -112,9 +112,17 @@
     ]
   },
   {
-    "title": "Europes Future Portraits",
-    "category": "portraits",
-    "year": "2023.",
-    "client": "IWM"
+    "title": "Mangelos Exhibition Setup ",
+    "category": "other",
+    "year": "2021.",
+    "client": "Ured za fotografiju",
+    "photos": [
+      "/images/mangelos-6125.jpg",
+      "/images/mangelos-6123.jpg",
+      "/images/mangelos-6135.jpg",
+      "/images/mangelos-6173.jpg",
+      "/images/mangelos-6154.jpg",
+      "/images/mangelos-6165.jpg"
+    ]
   }
 ]
