@@ -17,11 +17,10 @@
     ]
   },
   {
-    "title": "Magazin Nada",
+    "title": "Portreti za Magazin Nada",
     "category": "portraits",
     "year": "2024.-2026.",
     "client": "SDF",
-    "text": "Portreti za magazin Nada.",
     "photos": [
       "/images/dsf0773.jpg",
       "/images/dsf0808.jpg",
@@ -163,5 +162,11 @@
       "/images/mangelos-6154.jpg",
       "/images/mangelos-6165.jpg"
     ]
+  },
+  {
+    "title": "Centralna partizanska bolnica ",
+    "category": "drone",
+    "year": "2021.",
+    "client": "SABA"
   }
 ]
