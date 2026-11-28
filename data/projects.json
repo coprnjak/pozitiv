@@ -124,5 +124,15 @@
       "/images/mangelos-6154.jpg",
       "/images/mangelos-6165.jpg"
     ]
+  },
+  {
+    "title": "Magazin Nada",
+    "category": "portraits",
+    "year": "2024.-2026.",
+    "client": "SDF",
+    "text": "Portrati za magazin Nada. ",
+    "photos": [
+      "/images/dsf1061.jpg"
+    ]
   }
 ]
