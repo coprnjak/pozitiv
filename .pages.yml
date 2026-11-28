@@ -52,6 +52,10 @@ content:
         options:
           multiple:
             max: 300
+      - name: captions
+        label: Potpisi ispod fotografija
+        description: Jedan red = potpis jedne fotografije, istim redom kao fotografije iznad (1. red ide ispod 1. fotografije itd.). Za fotografiju bez potpisa upiši crticu -. Ako promijeniš redoslijed fotografija, promijeni i redoslijed potpisa.
+        type: text
 
   - name: site
     label: Naslovnica i info

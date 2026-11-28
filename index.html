@@ -73,8 +73,10 @@ body[data-view=project] .filters{display:none}
 
 .track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
-.shot{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vh,24px) clamp(16px,9vw,160px)}
-.shot img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.shot{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vh,24px) clamp(16px,9vw,160px)}
+.shot img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;display:block}
+.shot.has-cap img{max-height:calc(100% - 2.6em)}
+.shot figcaption{flex:none;margin-top:10px;font-size:14px;line-height:1.35;color:var(--mute);text-align:center;max-width:60ch;padding:0 8px}
 .shot .ph{height:min(100%,70vh);max-width:100%}
 .toggle{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-align:left}
 .sign{flex:none;width:11px;height:11px;position:relative;display:inline-block}
@@ -225,11 +227,16 @@ function project(p) {
   const prevP = projects[(idx - 1 + projects.length) % projects.length];
   const nextP = projects[(idx + 1) % projects.length];
   const shots = p.photos.length ? p.photos : [null];
+  const caps = String(p.captions || '').replace(/\r/g, '').split('\n').map(x => x.trim()).map(x => /^[-–—]$/.test(x) ? '' : x);
   const meta = [p.category && 'category: ' + p.category, p.client && 'client: ' + p.client, p.year && 'year: ' + p.year].filter(Boolean);
   app.innerHTML = `<section class="viewer" aria-label="${esc(p.title)}">
     <h1 class="sr">${esc(p.title)}</h1>
     <div class="track" id="track" tabindex="-1">
-      ${shots.map((s, i) => `<figure class="shot">${s ? `<img src="${src(s)}" alt="${esc(p.title)}, ${i + 1} of ${shots.length}"${i > 1 ? ' loading="lazy"' : ''} decoding="async">` : ph(idx, 'shot')}</figure>`).join('')}
+      ${shots.map((s, i) => {
+        const c = s ? caps[i] : '';
+        const img = s ? `<img src="${src(s)}" alt="${esc(c || p.title + ', ' + (i + 1) + ' of ' + shots.length)}"${i > 1 ? ' loading="lazy"' : ''} decoding="async">` : ph(idx, 'shot');
+        return `<figure class="shot${c ? ' has-cap' : ''}">${img}${c ? `<figcaption>${esc(c)}</figcaption>` : ''}</figure>`;
+      }).join('')}
     </div>
     ${shots.length > 1 ? '<button class="zone prev" aria-label="Previous photograph"></button><button class="zone next" aria-label="Next photograph"></button>' : ''}
     <div class="panel" id="panel" hidden>
