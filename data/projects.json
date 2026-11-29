@@ -127,6 +127,33 @@
     "captions": "Nenad Kovačić\nNenad Kovačić\nNenad Kovačić\nIvana Simić Bodrožić\nIvana Simić Bodrožić\nSanja Sarnavka\nTanja Jurin\nTanja Jurin\nTanja Jurin\nSilvija Šeparović\nSilvija Šeparović\nSilvija Šeparović\nGoran Pećanac\nGoran Pećanac\nSofija Pašalić\nSofija Pašalić\nSofija Pašalić\nAgata Lučić\nAgata Lučić\nAgata Lučić\nJagna Pogačnik\nJagna Pogačnik\nEbtehaj Navaey\nEbtehaj Navaey\nDimitrije Dimitrijević\nDimitrije Dimitrijević\nInia Herenčić\nInia Herenčić\nSara Kekuš\nSara Kekuš\n"
   },
   {
+    "title": "Studentski dom u Zadru, Palacin",
+    "category": "architecture",
+    "year": "2023.",
+    "client": "3E Projekti",
+    "text": "Prostorno, funkcionalno, tehničko-tehnološko i oblikovno uređenje unutrašnjosti zgrade, bez većih zahvata u samu konstrukciju.",
+    "photos": [
+      "/images/sczadar1.jpg",
+      "/images/sczadar6.jpg",
+      "/images/sczadar8.jpg",
+      "/images/sczadar9.jpg",
+      "/images/sczadar12.jpg",
+      "/images/sczadar15.jpg",
+      "/images/sczadar17.jpg",
+      "/images/sczadar18.jpg",
+      "/images/sczadar24.jpg",
+      "/images/sczadar28.jpg",
+      "/images/sczadar34.jpg",
+      "/images/sczadar36.jpg",
+      "/images/sczadar38.jpg",
+      "/images/sczadar41.jpg",
+      "/images/sczadar43.jpg",
+      "/images/sczadar44.jpg",
+      "/images/sczadar47.jpg",
+      "/images/sczadar51.jpg"
+    ]
+  },
+  {
     "title": "Puls-Ar",
     "category": "portraits",
     "year": "2026.",
@@ -273,33 +300,6 @@
       "/images/pbolnica-42.jpg",
       "/images/pbolnica-11.jpg",
       "/images/pbolnica-28.jpg"
-    ]
-  },
-  {
-    "title": "Studentski dom u Zadru, Palacin",
-    "category": "architecture",
-    "year": "2023.",
-    "client": "3E Projekti",
-    "text": "Prostorno, funkcionalno, tehničko-tehnološko i oblikovno uređenje unutrašnjosti zgrade, bez većih zahvata u samu konstrukciju.",
-    "photos": [
-      "/images/sczadar1.jpg",
-      "/images/sczadar6.jpg",
-      "/images/sczadar8.jpg",
-      "/images/sczadar9.jpg",
-      "/images/sczadar12.jpg",
-      "/images/sczadar15.jpg",
-      "/images/sczadar17.jpg",
-      "/images/sczadar18.jpg",
-      "/images/sczadar24.jpg",
-      "/images/sczadar28.jpg",
-      "/images/sczadar34.jpg",
-      "/images/sczadar36.jpg",
-      "/images/sczadar38.jpg",
-      "/images/sczadar41.jpg",
-      "/images/sczadar43.jpg",
-      "/images/sczadar44.jpg",
-      "/images/sczadar47.jpg",
-      "/images/sczadar51.jpg"
     ]
   }
 ]
