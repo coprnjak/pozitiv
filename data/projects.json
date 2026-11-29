@@ -343,5 +343,15 @@
       "/images/mg6488-press-1.jpg",
       "/images/mg6517-press.jpg"
     ]
+  },
+  {
+    "title": "Milivoj Beader",
+    "category": "portraits",
+    "year": "2012.",
+    "photos": [
+      "/images/beader2.jpg",
+      "/images/beader1.jpg",
+      "/images/beader3.jpg"
+    ]
   }
 ]
