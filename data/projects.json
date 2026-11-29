@@ -276,10 +276,30 @@
     ]
   },
   {
-    "title": "Studentski dom u Zadru",
+    "title": "Studentski dom u Zadru, Palacin",
     "category": "architecture",
     "year": "2023.",
     "client": "3E Projekti",
-    "text": "Prostorno, funkcionalno, tehničko-tehnološko i oblikovno uređenje unutrašnjosti zgrade, bez većih zahvata u samu konstrukciju."
+    "text": "Prostorno, funkcionalno, tehničko-tehnološko i oblikovno uređenje unutrašnjosti zgrade, bez većih zahvata u samu konstrukciju.",
+    "photos": [
+      "/images/sczadar1.jpg",
+      "/images/sczadar6.jpg",
+      "/images/sczadar8.jpg",
+      "/images/sczadar9.jpg",
+      "/images/sczadar12.jpg",
+      "/images/sczadar15.jpg",
+      "/images/sczadar17.jpg",
+      "/images/sczadar18.jpg",
+      "/images/sczadar24.jpg",
+      "/images/sczadar28.jpg",
+      "/images/sczadar34.jpg",
+      "/images/sczadar36.jpg",
+      "/images/sczadar38.jpg",
+      "/images/sczadar41.jpg",
+      "/images/sczadar43.jpg",
+      "/images/sczadar44.jpg",
+      "/images/sczadar47.jpg",
+      "/images/sczadar51.jpg"
+    ]
   }
 ]
