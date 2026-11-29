@@ -67,6 +67,7 @@ body[data-view=project] .filters{display:none}
 .cell[hidden]{display:none}
 .frame{aspect-ratio:3/2;display:block;overflow:hidden;background:var(--ph)}
 .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame img.tall{object-position:50% 15%}
 .frame .ph{width:100%!important;height:100%;aspect-ratio:auto!important;border:0}
 .name{text-align:center;color:var(--mute);font-size:14px;line-height:1.35;min-height:2.7em;text-wrap:balance;transition:opacity .2s}
 @media(hover:hover){.cell .name{opacity:0}.cell:hover .name,.cell:focus-visible .name{opacity:1;color:var(--ink)}}
@@ -215,10 +216,13 @@ function work(cat) {
   if (!projects.length) { app.innerHTML = '<p class="empty">No work yet.</p>'; return; }
   app.innerHTML = `<h1 class="sr">Work</h1><section class="grid">
     ${projects.map((p, i) => `<a class="cell" href="#${esc(p.slug)}"${cat !== 'all' && p.category !== cat ? ' hidden' : ''}>
-      <span class="frame">${p.photos.length ? `<img src="${src(p.photos[0])}" alt="" loading="lazy" decoding="async">` : ph(i)}</span>
+      <span class="frame">${p.thumb ? `<img src="${src(p.thumb)}" alt="" loading="lazy" decoding="async">` : ph(i)}</span>
       <span class="name lc">${esc(p.title)}</span>
     </a>`).join('')}
   </section>`;
+  // Uspravne fotografije u mreži se režu bliže vrhu, da glava ostane u kadru.
+  const mark = img => { if (img.naturalHeight > img.naturalWidth) img.classList.add('tall'); };
+  app.querySelectorAll('.frame img').forEach(img => img.complete ? mark(img) : img.addEventListener('load', () => mark(img), { once: true }));
 }
 
 function project(p) {
@@ -326,7 +330,8 @@ Promise.all([load('data/site.json'), load('data/projects.json')]).then(([s, p]) 
     while (seen.has(slug)) slug = slugify(x.title) + '-' + n++;
     seen.add(slug);
     const photos = (Array.isArray(x.photos) ? x.photos : x.photos ? [x.photos] : []).filter(Boolean);
-    return { ...x, slug, photos, category: String(x.category || '').trim() };
+    const thumb = String(x.thumbnail || '').trim() || photos[0] || '';
+    return { ...x, slug, photos, thumb, category: String(x.category || '').trim() };
   });
   cats = [...new Set(projects.map(x => x.category).filter(Boolean))];
   if (site.name) $('#logo').textContent = site.name;
