@@ -37,6 +37,40 @@
     ]
   },
   {
+    "title": "Puls-Ar Interior Photography",
+    "category": "architecture",
+    "year": "2026.",
+    "client": "Puls-Ar",
+    "text": "PULS*AR (Pulsar Arhitektura d.o.o.) je arhitektonski studio iz Zagreba, specijaliziran za arhitekturu, dizajn interijera, urbanizam i konzalting",
+    "photos": [
+      "/images/dsc3707.jpg",
+      "/images/dsf1223-1.jpg",
+      "/images/dsf0906-1.jpg",
+      "/images/dsf1164.jpg",
+      "/images/dsf1155.jpg",
+      "/images/dsf1173.jpg",
+      "/images/dsf1152.jpg",
+      "/images/dsf1142.jpg",
+      "/images/dsf1127.jpg",
+      "/images/dsf1132.jpg",
+      "/images/dsf2765.jpg",
+      "/images/dsf1121.jpg",
+      "/images/dsf0866.jpg",
+      "/images/dsf1129.jpg",
+      "/images/dsf2711.jpg",
+      "/images/dsf0906.jpg",
+      "/images/dsf0894.jpg",
+      "/images/dsf1099.jpg",
+      "/images/dsf1124-1.jpg",
+      "/images/dsf0886.jpg",
+      "/images/dsf1226.jpg",
+      "/images/dsf2743.jpg",
+      "/images/dsf1237.jpg",
+      "/images/dsf1250.jpg",
+      "/images/dsf1307-1.jpg"
+    ]
+  },
+  {
     "title": "Rekonstrukcija Trga hrvatskih branitelja i središta Garešnice ",
     "category": "architecture",
     "year": "2026",
@@ -86,9 +120,29 @@
       "/images/ddimitrijevic-9-of-10.jpg",
       "/images/ddimitrijevic-2-of-10.jpg",
       "/images/dsf4624-1.jpg",
-      "/images/dsf5032.jpg"
+      "/images/dsf5032.jpg",
+      "/images/dsf3231.jpg",
+      "/images/dsf3046.jpg"
     ],
-    "captions": "Nenad Kovačić\nNenad Kovačić\nNenad Kovačić\nIvana Simić Bodrožić\nIvana Simić Bodrožić\nSanja Sarnavka\nTanja Jurin\nTanja Jurin\nTanja Jurin\nSilvija Šeparović\nSilvija Šeparović\nSilvija Šeparović\nGoran Pećanac\nGoran Pećanac\nSofija Pašalić\nSofija Pašalić\nSofija Pašalić\nAgata Lučić\nAgata Lučić\nAgata Lučić\nJagna Pogačnik\nJagna Pogačnik\nEbtehaj Navaey\nEbtehaj Navaey\nDimitrije Dimitrijević\nDimitrije Dimitrijević\nInia Herenčić\nInia Herenčić\n"
+    "captions": "Nenad Kovačić\nNenad Kovačić\nNenad Kovačić\nIvana Simić Bodrožić\nIvana Simić Bodrožić\nSanja Sarnavka\nTanja Jurin\nTanja Jurin\nTanja Jurin\nSilvija Šeparović\nSilvija Šeparović\nSilvija Šeparović\nGoran Pećanac\nGoran Pećanac\nSofija Pašalić\nSofija Pašalić\nSofija Pašalić\nAgata Lučić\nAgata Lučić\nAgata Lučić\nJagna Pogačnik\nJagna Pogačnik\nEbtehaj Navaey\nEbtehaj Navaey\nDimitrije Dimitrijević\nDimitrije Dimitrijević\nInia Herenčić\nInia Herenčić\nSara Kekuš\nSara Kekuš\n"
+  },
+  {
+    "title": "Puls-Ar",
+    "category": "portraits",
+    "year": "2026.",
+    "client": "Puls-Ar",
+    "text": "Serija portreta zaposlenika arhitektonskog studija PULS*AR iz Zagreba.",
+    "photos": [
+      "/images/dsf0087.jpg",
+      "/images/dsf0110-1.jpg",
+      "/images/dsf0163.jpg",
+      "/images/dsf0525.jpg",
+      "/images/dsf1459.jpg",
+      "/images/dsf0710.jpg",
+      "/images/dsf0837.jpg",
+      "/images/dsf0745.jpg",
+      "/images/dsf0814.jpg"
+    ]
   },
   {
     "title": "KOSSP - Klub za obuku službenih i sportskih pasa Zagreb",
@@ -212,58 +266,6 @@
       "/images/pbolnica-42.jpg",
       "/images/pbolnica-11.jpg",
       "/images/pbolnica-28.jpg"
-    ]
-  },
-  {
-    "title": "Puls-Ar Interior Photography",
-    "category": "architecture",
-    "year": "2026.",
-    "client": "Puls-Ar",
-    "text": "PULS*AR (Pulsar Arhitektura d.o.o.) je arhitektonski studio iz Zagreba, specijaliziran za arhitekturu, dizajn interijera, urbanizam i konzalting",
-    "photos": [
-      "/images/dsc3707.jpg",
-      "/images/dsf1223-1.jpg",
-      "/images/dsf0906-1.jpg",
-      "/images/dsf1164.jpg",
-      "/images/dsf1155.jpg",
-      "/images/dsf1173.jpg",
-      "/images/dsf1152.jpg",
-      "/images/dsf1142.jpg",
-      "/images/dsf1127.jpg",
-      "/images/dsf1132.jpg",
-      "/images/dsf2765.jpg",
-      "/images/dsf1121.jpg",
-      "/images/dsf0866.jpg",
-      "/images/dsf1129.jpg",
-      "/images/dsf2711.jpg",
-      "/images/dsf0906.jpg",
-      "/images/dsf0894.jpg",
-      "/images/dsf1099.jpg",
-      "/images/dsf1124-1.jpg",
-      "/images/dsf0886.jpg",
-      "/images/dsf1226.jpg",
-      "/images/dsf2743.jpg",
-      "/images/dsf1237.jpg",
-      "/images/dsf1250.jpg",
-      "/images/dsf1307-1.jpg"
-    ]
-  },
-  {
-    "title": "Puls-Ar",
-    "category": "portraits",
-    "year": "2026.",
-    "client": "Puls-Ar",
-    "text": "Serija portreta zaposlenika arhitektonskog studija PULS*AR iz Zagreba.",
-    "photos": [
-      "/images/dsf0087.jpg",
-      "/images/dsf0110-1.jpg",
-      "/images/dsf0163.jpg",
-      "/images/dsf0525.jpg",
-      "/images/dsf1459.jpg",
-      "/images/dsf0710.jpg",
-      "/images/dsf0837.jpg",
-      "/images/dsf0745.jpg",
-      "/images/dsf0814.jpg"
     ]
   }
 ]
