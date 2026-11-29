@@ -329,5 +329,17 @@
       "/images/pbolnica-11.jpg",
       "/images/pbolnica-28.jpg"
     ]
+  },
+  {
+    "title": "Stipic",
+    "category": "architecture",
+    "year": "2010.",
+    "client": "UPI-2M",
+    "photos": [
+      "/images/mg6621-press.jpg",
+      "/images/mg6477.jpg",
+      "/images/mg6517-press.jpg",
+      "/images/mg6618-press.jpg"
+    ]
   }
 ]
