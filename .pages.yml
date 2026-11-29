@@ -79,6 +79,10 @@ content:
         options:
           multiple:
             max: 30
+      - name: slide_positions
+        label: Izrez fotografija na naslovnici
+        description: Jedan red po fotografiji, istim redom kao gore. Upiši gore, sredina ili dolje, ovisno o tome koji dio fotografije mora ostati vidljiv. Prazan red = sredina.
+        type: text
       - name: address
         label: Adresa
         type: text

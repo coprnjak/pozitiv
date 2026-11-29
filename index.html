@@ -168,7 +168,9 @@ function home() {
   setNav('home');
   document.title = (site.name || 'pozitiv') + ' – photo and video';
   let items;
-  if (site.slides.length) items = site.slides.map(img => ({ img, title: '', href: '' }));
+  const POS = { gore: '50% 0%', top: '50% 0%', dolje: '50% 100%', bottom: '50% 100%' };
+  const posLines = String(site.slide_positions || '').replace(/\r/g, '').split('\n').map(x => x.trim().toLowerCase());
+  if (site.slides.length) items = site.slides.map((img, i) => ({ img, title: '', href: '', pos: POS[posLines[i]] || '' }));
   else {
     items = projects.filter(p => p.photos.length).map(p => ({ img: p.photos[0], title: p.title, href: '#' + p.slug }));
     if (!items.length) items = projects.slice(0, 5).map(p => ({ img: '', title: p.title, href: '#' + p.slug }));
@@ -177,7 +179,7 @@ function home() {
   app.innerHTML = `<section class="stage" aria-roledescription="carousel" aria-label="Selected photographs">
     <h1 class="sr">${esc(site.name || 'pozitiv')}</h1>
     <div class="slides">
-      ${items.map((s, i) => `<figure class="slide${i ? '' : ' on'}">${s.img ? `<img src="${src(s.img)}" alt="${esc(s.title)}"${i ? ' loading="lazy"' : ''} decoding="async">` : `<span class="ph"></span>`}</figure>`).join('')}
+      ${items.map((s, i) => `<figure class="slide${i ? '' : ' on'}">${s.img ? `<img src="${src(s.img)}" alt="${esc(s.title)}"${s.pos ? ` style="object-position:${s.pos}"` : ''}${i ? ' loading="lazy"' : ''} decoding="async">` : `<span class="ph"></span>`}</figure>`).join('')}
       ${items.length > 1 ? '<button class="zone prev" aria-label="Previous photograph"></button><button class="zone next" aria-label="Next photograph"></button>' : ''}
     </div>
     <div class="bar" id="hbar"><a class="cap lc" id="cap" href="#work"></a><span class="count" id="count"></span></div>
