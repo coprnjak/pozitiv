@@ -385,5 +385,21 @@
       "/images/mg-2630.jpg",
       "/images/mg-2584.jpg"
     ]
+  },
+  {
+    "title": "Silba Houses",
+    "category": "architecture",
+    "year": "2012.",
+    "client": "Sven Moro",
+    "photos": [
+      "/images/mg-1281.jpg",
+      "/images/mg-1258.jpg",
+      "/images/mg-1454.jpg",
+      "/images/mg-1477.jpg",
+      "/images/mg-1427.jpg",
+      "/images/mg-1381.jpg",
+      "/images/mg-1524.jpg",
+      "/images/mg-1503.jpg"
+    ]
   }
 ]
