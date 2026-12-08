@@ -401,5 +401,24 @@
       "/images/mg-1524.jpg",
       "/images/mg-1503.jpg"
     ]
+  },
+  {
+    "title": "Silba House #2",
+    "category": "architecture",
+    "year": "2012.",
+    "client": "Marko Piljek",
+    "text": "Ljetna kuća na otoku Silbi. ",
+    "photos": [
+      "/images/mg-1086.jpg",
+      "/images/mg-0815.jpg",
+      "/images/mg-0992.jpg",
+      "/images/mg-0795.jpg",
+      "/images/mg-0879.jpg",
+      "/images/mg-0990.jpg",
+      "/images/mg-1012.jpg",
+      "/images/mg-1031.jpg",
+      "/images/mg-1069.jpg",
+      "/images/mg-1080.jpg"
+    ]
   }
 ]
