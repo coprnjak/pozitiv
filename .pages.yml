@@ -35,6 +35,8 @@ content:
               label: commissions (narudžbe)
             - name: drone
               label: drone (dron)
+            - name: video
+              label: video
             - name: other
               label: other (ostalo)
       - name: year
