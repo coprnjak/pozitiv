@@ -86,6 +86,9 @@ body[data-view=home] :focus-visible{outline-color:#fff}
 .shot{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vh,24px) clamp(16px,9vw,160px)}
 .shot img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;display:block}
 .shot.has-cap img{max-height:calc(100% - 2.6em)}
+.vframe{--avail:calc(100svh - var(--hd) - 56px - 2 * clamp(8px,2vh,24px));width:min(100%,calc(var(--avail) * 16 / 9));aspect-ratio:16/9;background:#000}
+.vframe iframe{display:block;width:100%;height:100%;border:0}
+.viewer.on-video .zone{display:none}
 .shot figcaption{flex:none;margin-top:10px;font-size:14px;line-height:1.35;color:var(--mute);text-align:center;max-width:60ch;padding:0 8px}
 .shot .ph{height:min(100%,70vh);max-width:100%}
 .toggle{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-align:left}
@@ -144,6 +147,26 @@ const slugify = t => {
   return s;
 };
 const lines = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+// Vimeo ili YouTube link -> adresa playera za ugradnju na stranicu
+const toEmbed = raw => {
+  let u;
+  try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); } catch (e) { return null; }
+  const host = u.hostname.replace(/^(www\.|m\.)/, '');
+  const parts = u.pathname.split('/').filter(Boolean);
+  let id = '';
+  if (host === 'youtu.be') id = parts[0];
+  else if (/(^|\.)youtube(-nocookie)?\.com$/.test(host)) id = u.searchParams.get('v') || (['embed', 'shorts', 'live'].includes(parts[0]) ? parts[1] : '');
+  if (id && /^[\w-]{6,20}$/.test(id)) return { embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`, yt: id };
+  if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+    const nums = parts.filter(x => /^\d+$/.test(x));
+    if (!nums.length) return null;
+    const vid = nums[0];
+    const after = parts[parts.indexOf(vid) + 1];
+    const h = u.searchParams.get('h') || (after && /^[0-9a-f]{6,}$/i.test(after) ? after : '');
+    return { embed: `https://player.vimeo.com/video/${vid}?dnt=1${h ? '&h=' + h : ''}` };
+  }
+  return null;
+};
 const fmt = t => String(t || '').trim().split(/\n\s*\n/).filter(Boolean).map(p => '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>').join('');
 const RATIOS = [[3,2],[4,5],[1,1],[16,10],[3,4],[3,2],[2,3],[5,4]];
 const ph = (i, mode) => {
@@ -241,19 +264,21 @@ function project(p) {
   const idx = projects.indexOf(p);
   const prevP = projects[(idx - 1 + projects.length) % projects.length];
   const nextP = projects[(idx + 1) % projects.length];
-  const shots = p.photos.length ? p.photos : [null];
   const caps = String(p.captions || '').replace(/\r/g, '').split('\n').map(x => x.trim()).map(x => /^[-–—]$/.test(x) ? '' : x);
+  const items = [...p.videos.map(v => ({ video: v })), ...p.photos.map((s, k) => ({ photo: s, cap: caps[k] || '' }))];
+  const shots = items.length ? items : [{}];
   const meta = [p.category && 'category: ' + p.category, p.client && 'client: ' + p.client, p.year && 'year: ' + p.year].filter(Boolean);
   app.innerHTML = `<section class="viewer" aria-label="${esc(p.title)}">
     <h1 class="sr">${esc(p.title)}</h1>
     <div class="track" id="track" tabindex="-1">
       ${shots.map((s, i) => {
-        const c = s ? caps[i] : '';
-        const img = s ? `<img src="${src(s)}" alt="${esc(c || p.title + ', ' + (i + 1) + ' of ' + shots.length)}"${i > 1 ? ' loading="lazy"' : ''} decoding="async">` : ph(idx, 'shot');
+        if (s.video) return `<figure class="shot vid"><div class="vframe"><iframe src="${esc(s.video)}" title="${esc(p.title)}, video" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></figure>`;
+        const c = s.cap || '';
+        const img = s.photo ? `<img src="${src(s.photo)}" alt="${esc(c || p.title + ', ' + (i + 1) + ' of ' + shots.length)}"${i > 1 ? ' loading="lazy"' : ''} decoding="async">` : ph(idx, 'shot');
         return `<figure class="shot${c ? ' has-cap' : ''}">${img}${c ? `<figcaption>${esc(c)}</figcaption>` : ''}</figure>`;
       }).join('')}
     </div>
-    ${shots.length > 1 ? '<button class="zone prev" aria-label="Previous photograph"></button><button class="zone next" aria-label="Next photograph"></button>' : ''}
+    ${shots.length > 1 ? '<button class="zone prev" aria-label="Previous"></button><button class="zone next" aria-label="Next"></button>' : ''}
     <div class="panel" id="panel" hidden>
       ${meta.length ? `<p class="meta">${meta.map(esc).join('<br>')}</p>` : ''}
       <div class="txt">${fmt(p.text)}</div>
@@ -265,7 +290,17 @@ function project(p) {
     </div>
   </section>`;
   const track = $('#track'), count = $('#count'), panel = $('#panel'), toggle = $('#toggle');
-  let cur = 0, raf = 0;
+  const viewer = app.querySelector('.viewer'), figs = [...track.children];
+  let cur = 0, raf = 0, shown = 0;
+  // Klik-zone za listanje se skrivaju dok je na ekranu video, da ne prekriju kontrole playera.
+  const onShot = () => {
+    viewer.classList.toggle('on-video', !!shots[cur].video);
+    if (shown !== cur) {
+      const f = figs[shown].querySelector('iframe');
+      if (f) f.src = f.src; // zaustavi video koji je otišao s ekrana
+      shown = cur;
+    }
+  };
   const go = i => {
     cur = (i + shots.length) % shots.length;
     track.scrollTo({ left: cur * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
@@ -275,8 +310,10 @@ function project(p) {
     raf = requestAnimationFrame(() => {
       cur = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
       if (shots.length > 1) count.textContent = `${cur + 1} / ${shots.length}`;
+      onShot();
     });
   });
+  onShot();
   const ro = new ResizeObserver(() => { track.scrollLeft = cur * track.clientWidth; });
   ro.observe(track);
   const setPanel = open => { panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); };
@@ -340,8 +377,11 @@ Promise.all([load('data/site.json'), load('data/projects.json')]).then(([s, p]) 
     while (seen.has(slug)) slug = slugify(x.title) + '-' + n++;
     seen.add(slug);
     const photos = (Array.isArray(x.photos) ? x.photos : x.photos ? [x.photos] : []).filter(Boolean);
-    const thumb = String(x.thumbnail || '').trim() || photos[0] || '';
-    return { ...x, slug, photos, thumb, category: String(x.category || '').trim() };
+    const vids = String(x.videos || '').split(/\s+/).map(toEmbed).filter(Boolean);
+    const videos = vids.map(v => v.embed);
+    const ytThumb = (vids.find(v => v.yt) || {}).yt;
+    const thumb = String(x.thumbnail || '').trim() || photos[0] || (ytThumb ? `https://i.ytimg.com/vi/${ytThumb}/hqdefault.jpg` : '');
+    return { ...x, slug, photos, videos, thumb, category: String(x.category || '').trim() };
   });
   cats = [...new Set(projects.map(x => x.category).filter(Boolean))];
   if (site.name) $('#logo').textContent = site.name;

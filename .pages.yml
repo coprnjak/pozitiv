@@ -54,6 +54,10 @@ content:
         options:
           multiple:
             max: 300
+      - name: videos
+        label: Video (nije obavezno)
+        description: Zalijepi link na video s Vimeo ili YouTube, jedan link po redu. Na stranici rada video dolazi prije fotografija.
+        type: text
       - name: thumbnail
         label: Sličica za mrežu radova (nije obavezno)
         description: Fotografija koja predstavlja rad u mreži na stranici work. Ako je prazno, uzima se prva fotografija rada. Najbolje izgleda položena fotografija.
