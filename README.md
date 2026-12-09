@@ -1,6 +1,8 @@
 # Pozitiv – web stranica
 
-Stranica za Pozitiv (fotopozitiv.net). Izgled je složen po uzoru na bevkperovic.com: naslovnica s izmjenjivim fotografijama, mreža radova s filterima po kategorijama, stranica rada s jednom fotografijom po ekranu i info stranica.
+Stranica za Pozitiv (fotopozitiv.net). Izgled je složen po uzoru na bplus.xyz: ogroman natpis pozitiv+ INFO WORK, naslovna fotografija preko cijelog ekrana, projekti kao fotografije preko cijele širine s velikim naslovom i godinom, crni blokovi s tekstom, uski popis godina desno. WORK otvara kategorije, INFO tekst i kontakt.
+
+Prethodni dizajn (po uzoru na bevkperovic.com) spremljen je u `stari/index.html` i vidi se na fotopozitiv.net/stari/. Za povratak: sadržaj `stari/index.html` vrati u `index.html` (i u njemu makni `../` ispred `data/` i u funkciji `src`), ili samo zamoli Claudea.
 
 ## Kako dodati fotografije i radove
 

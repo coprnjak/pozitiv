@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<!-- STARI DIZAJN (do prosinca 2026.), spremljen da se može vratiti. Živa stranica je index.html u korijenu. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pozitiv Zagreb</title>
+<meta name="description" content="Pozitiv – photo and video services, Zagreb.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet photographer's portfolio: the photographs talk, the type whispers
+   IDEA a gallery wall with small lowercase labels, organised like bevkperovic.com
+   PICTURE full-screen photo on the home page, a contained-image grid for work, one photo per screen in a project
+   COLOUR near-white paper #fafafa and black ink; grey for secondary labels; night is the negative
+   TYPE Manrope 500/600/700 only, 15px, lowercase labels
+   LAYOUT header line on top; content fills the rest of the screen; grid 4 → 3 → 2 columns */
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#121212);--ink:light-dark(#111111,#ececec);--mute:light-dark(#6b6b6b,#9a9a9a);--ph:light-dark(#ececec,#1d1d1d);--ph2:light-dark(#dedede,#2a2a2a);--hd:64px;--gut:max(2.4vw,16px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{max-width:100%}
+.lc{text-transform:lowercase}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.top{--sp:clamp(24px,3.4vw,56px);position:sticky;top:0;z-index:20;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--sp);padding:10px var(--gut);min-height:64px}
+.logo{font-weight:700;font-size:16px;padding:8px 0}
+.nl{font-weight:600;padding:8px 0}
+.filters{display:flex;flex-wrap:wrap;column-gap:12px;margin-left:calc(14px - var(--sp))}
+.filters a{color:var(--mute);padding:8px 0}
+.filters a:hover,.filters a[aria-current]{color:var(--ink)}
+.filters a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+body:not([data-view=work]):not([data-view=project]) .filters{display:none}
+@media(max-width:700px){
+.top{--sp:24px}
+.filters{order:9;flex-basis:100%;margin:0 0 2px}
+body[data-view=project] .filters{display:none}
+}
+
+.stage,.viewer{position:relative;height:calc(100svh - var(--hd));min-height:380px;display:flex;flex-direction:column}
+.slides{position:relative;flex:1}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+.slide.on{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .ph{position:absolute;inset:0;border:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:4px var(--gut);min-height:56px;position:relative;z-index:4;background:var(--bg)}
+.bar[hidden],.cap[hidden]{display:none}
+.count{margin-left:auto}
+.bar a,.bar .toggle{font-weight:600}
+.count{font-variant-numeric:tabular-nums;white-space:nowrap}
+body[data-view=home] .top{position:fixed;left:0;right:0;background:transparent;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+body[data-view=home] :focus-visible{outline-color:#fff}
+.stage{height:100svh;min-height:420px}
+.stage .slides{position:absolute;inset:0}
+.stage::before,.stage::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+.stage::before{top:0;height:150px;background:linear-gradient(rgba(0,0,0,.3),transparent)}
+.stage::after{bottom:0;height:110px;background:linear-gradient(transparent,rgba(0,0,0,.22))}
+.stage .bar{position:absolute;left:0;right:0;bottom:0;background:transparent;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.zone{position:absolute;top:0;bottom:0;width:38%;z-index:3}
+.zone.prev{left:0;cursor:w-resize}
+.zone.next{right:0;cursor:e-resize}
+@media(hover:none){.zone{display:none}}
+
+.ph{display:block;background:var(--ph);border:1px solid var(--ph2)}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3.6vw,56px) clamp(16px,3vw,48px);padding:clamp(24px,5vw,64px) var(--gut) 96px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cell{display:flex;flex-direction:column;gap:10px}
+.cell[hidden]{display:none}
+.frame{aspect-ratio:3/2;display:block;overflow:hidden;background:var(--ph)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame img.tall{object-position:50% 15%}
+.frame .ph{width:100%!important;height:100%;aspect-ratio:auto!important;border:0}
+.name{text-align:center;color:var(--mute);font-size:14px;line-height:1.35;min-height:2.7em;text-wrap:balance;transition:opacity .2s}
+@media(hover:hover){.cell .name{opacity:0}.cell:hover .name,.cell:focus-visible .name{opacity:1;color:var(--ink)}}
+.empty{color:var(--mute);padding:48px var(--gut)}
+
+.track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.shot{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vh,24px) clamp(16px,9vw,160px)}
+.shot img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;display:block}
+.shot.has-cap img{max-height:calc(100% - 2.6em)}
+.vframe{--avail:calc(100svh - var(--hd) - 56px - 2 * clamp(8px,2vh,24px));width:min(100%,calc(var(--avail) * 16 / 9));aspect-ratio:16/9;background:#000}
+.vframe iframe{display:block;width:100%;height:100%;border:0}
+.viewer.on-video .zone{display:none}
+.shot figcaption{flex:none;margin-top:10px;font-size:14px;line-height:1.35;color:var(--mute);text-align:center;max-width:60ch;padding:0 8px}
+.shot .ph{height:min(100%,70vh);max-width:100%}
+.toggle{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-align:left}
+.sign{flex:none;width:11px;height:11px;position:relative;display:inline-block}
+.sign::before,.sign::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .2s}
+.sign::after{transform:rotate(90deg)}
+[aria-expanded=true] .sign::after,details[open]>summary .sign::after{transform:rotate(0)}
+.panel{position:absolute;left:0;right:0;bottom:56px;z-index:5;padding:28px var(--gut) 24px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);max-height:calc(100% - 56px);overflow:auto}
+.panel[hidden]{display:none}
+.panel .meta{margin:0 0 16px}
+.panel .txt{max-width:52ch}
+.panel .more{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px}
+.panel .more a{color:var(--mute);padding:6px 0}
+.panel .more a:hover{color:var(--ink)}
+
+.txt p{margin:0 0 12px}
+.txt.cols{columns:3 13em;column-gap:32px}
+.txt.cols p{margin:0}
+
+.info{padding:clamp(40px,16vh,180px) var(--gut) 0;min-height:calc(100svh - var(--hd));display:flex;flex-direction:column}
+.info address{font-style:normal;line-height:1.6;margin-bottom:44px}
+.info address a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.info details{max-width:1000px}
+.info summary{list-style:none;display:inline-flex;align-items:center;gap:14px;font-weight:600;min-height:40px;cursor:pointer}
+.info summary::-webkit-details-marker{display:none}
+.info details .txt{padding:6px 0 28px 25px;max-width:62ch}
+.info details .txt.cols{max-width:none}
+.foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--mute);font-size:13px;padding:72px 0 24px}
+
+@media(max-width:600px){
+.shot{padding:8px 0}
+.info details .txt{padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){.slide,.sign::before,.sign::after,.name{transition:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="logo lc" href="#" id="logo">pozitiv</a>
+  <a class="nl" href="#work" id="nav-work">work</a>
+  <nav class="filters lc" id="filters" aria-label="Categories"></nav>
+  <a class="nl" href="#info" id="nav-info">info</a>
+</header>
+<main id="app" aria-live="polite"></main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src = p => /^https?:\/\//.test(p) ? esc(p) : esc('../' + String(p || '').trim().replace(/^\/+/, ''));
+const RESERVED = new Set(['home','work','info','settings','sidebar','customize','upgrade','downloads']);
+const slugify = t => {
+  let s = String(t || '').toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'project';
+  if (RESERVED.has(s) || s.startsWith('work-') || s.startsWith('comment-')) s = 'p-' + s;
+  return s;
+};
+const lines = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+// Vimeo ili YouTube link -> adresa playera za ugradnju na stranicu
+const toEmbed = raw => {
+  let u;
+  try { u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw); } catch (e) { return null; }
+  const host = u.hostname.replace(/^(www\.|m\.)/, '');
+  const parts = u.pathname.split('/').filter(Boolean);
+  let id = '';
+  if (host === 'youtu.be') id = parts[0];
+  else if (/(^|\.)youtube(-nocookie)?\.com$/.test(host)) id = u.searchParams.get('v') || (['embed', 'shorts', 'live'].includes(parts[0]) ? parts[1] : '');
+  if (id && /^[\w-]{6,20}$/.test(id)) return { embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`, yt: id };
+  if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+    const nums = parts.filter(x => /^\d+$/.test(x));
+    if (!nums.length) return null;
+    const vid = nums[0];
+    const after = parts[parts.indexOf(vid) + 1];
+    const h = u.searchParams.get('h') || (after && /^[0-9a-f]{6,}$/i.test(after) ? after : '');
+    return { embed: `https://player.vimeo.com/video/${vid}?dnt=1${h ? '&h=' + h : ''}` };
+  }
+  return null;
+};
+const fmt = t => String(t || '').trim().split(/\n\s*\n/).filter(Boolean).map(p => '<p>' + esc(p.trim()).replace(/\n/g, '<br>') + '</p>').join('');
+const RATIOS = [[3,2],[4,5],[1,1],[16,10],[3,4],[3,2],[2,3],[5,4]];
+const ph = (i, mode) => {
+  const [w, h] = RATIOS[i % RATIOS.length];
+  const size = mode === 'shot' ? '' : `width:${w >= h ? 100 : Math.round(w / h * 100)}%;`;
+  return `<span class="ph" style="aspect-ratio:${w}/${h};${size}" aria-hidden="true"></span>`;
+};
+
+let site = {}, projects = [], cats = [], timer = null, cleanup = null;
+
+function setNav(view, cat) {
+  document.body.dataset.view = view;
+  const mark = (el, on) => on ? el.setAttribute('aria-current', 'page') : el.removeAttribute('aria-current');
+  mark($('#nav-work'), view === 'work' || view === 'project');
+  mark($('#nav-info'), view === 'info');
+  const f = $('#filters');
+  f.innerHTML = ['all', ...cats].map(c => {
+    const href = c === 'all' ? '#work' : '#work-' + encodeURIComponent(c);
+    const on = view === 'work' && c === cat;
+    return `<a href="${href}"${on ? ' aria-current="true"' : ''}>${esc(c)}</a>`;
+  }).join('');
+}
+
+function keys(handler) {
+  document.addEventListener('keydown', handler);
+  cleanup = () => document.removeEventListener('keydown', handler);
+}
+
+function home() {
+  setNav('home');
+  document.title = (site.name || 'pozitiv') + ' – photo and video';
+  let items;
+  const POS = { gore: '50% 0%', top: '50% 0%', dolje: '50% 100%', bottom: '50% 100%' };
+  const posLines = String(site.slide_positions || '').replace(/\r/g, '').split('\n').map(x => x.trim().toLowerCase());
+  if (site.slides.length) items = site.slides.map((img, i) => ({ img, title: '', href: '', pos: POS[posLines[i]] || '' }));
+  else {
+    items = projects.filter(p => p.photos.length).map(p => ({ img: p.photos[0], title: p.title, href: '#' + p.slug }));
+    if (!items.length) items = projects.slice(0, 5).map(p => ({ img: '', title: p.title, href: '#' + p.slug }));
+  }
+  if (!items.length) { app.innerHTML = '<p class="empty">No photographs yet.</p>'; return; }
+  app.innerHTML = `<section class="stage" aria-roledescription="carousel" aria-label="Selected photographs">
+    <h1 class="sr">${esc(site.name || 'pozitiv')}</h1>
+    <div class="slides">
+      ${items.map((s, i) => `<figure class="slide${i ? '' : ' on'}">${s.img ? `<img src="${src(s.img)}" alt="${esc(s.title)}"${s.pos ? ` style="object-position:${s.pos}"` : ''}${i ? ' loading="lazy"' : ''} decoding="async">` : `<span class="ph"></span>`}</figure>`).join('')}
+      ${items.length > 1 ? '<button class="zone prev" aria-label="Previous photograph"></button><button class="zone next" aria-label="Next photograph"></button>' : ''}
+    </div>
+    <div class="bar" id="hbar"><a class="cap lc" id="cap" href="#work"></a><span class="count" id="count"></span></div>
+  </section>`;
+  const slides = [...app.querySelectorAll('.slide')];
+  const cap = $('#cap'), count = $('#count'), hbar = $('#hbar');
+  let cur = 0;
+  const show = i => {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+    const it = items[cur];
+    cap.textContent = it.title || '';
+    cap.hidden = !it.title;
+    cap.setAttribute('href', it.href || '#work');
+    count.textContent = slides.length > 1 ? `${cur + 1} / ${slides.length}` : '';
+    hbar.hidden = !it.title && slides.length < 2;
+  };
+  const restart = () => {
+    clearInterval(timer);
+    if (!reduced && slides.length > 1) timer = setInterval(() => show(cur + 1), 5000);
+  };
+  app.querySelector('.zone.prev')?.addEventListener('click', () => { show(cur - 1); restart(); });
+  app.querySelector('.zone.next')?.addEventListener('click', () => { show(cur + 1); restart(); });
+  keys(e => {
+    if (e.key === 'ArrowRight') { show(cur + 1); restart(); }
+    if (e.key === 'ArrowLeft') { show(cur - 1); restart(); }
+  });
+  show(0);
+  restart();
+}
+
+function work(cat) {
+  if (cat !== 'all' && !cats.includes(cat)) cat = 'all';
+  setNav('work', cat);
+  document.title = 'work – ' + (site.name || 'pozitiv');
+  if (!projects.length) { app.innerHTML = '<p class="empty">No work yet.</p>'; return; }
+  app.innerHTML = `<h1 class="sr">Work</h1><section class="grid">
+    ${projects.map((p, i) => `<a class="cell" href="#${esc(p.slug)}"${cat !== 'all' && p.category !== cat ? ' hidden' : ''}>
+      <span class="frame">${p.thumb ? `<img src="${src(p.thumb)}" alt="" loading="lazy" decoding="async">` : ph(i)}</span>
+      <span class="name lc">${esc(p.title)}</span>
+    </a>`).join('')}
+  </section>`;
+  // Uspravne fotografije u mreži se režu bliže vrhu, da glava ostane u kadru.
+  const mark = img => { if (img.naturalHeight > img.naturalWidth) img.classList.add('tall'); };
+  app.querySelectorAll('.frame img').forEach(img => img.complete ? mark(img) : img.addEventListener('load', () => mark(img), { once: true }));
+}
+
+function project(p) {
+  setNav('project');
+  document.title = p.title + ' – ' + (site.name || 'pozitiv');
+  const idx = projects.indexOf(p);
+  const prevP = projects[(idx - 1 + projects.length) % projects.length];
+  const nextP = projects[(idx + 1) % projects.length];
+  const caps = String(p.captions || '').replace(/\r/g, '').split('\n').map(x => x.trim()).map(x => /^[-–—]$/.test(x) ? '' : x);
+  const items = [...p.videos.map(v => ({ video: v })), ...p.photos.map((s, k) => ({ photo: s, cap: caps[k] || '' }))];
+  const shots = items.length ? items : [{}];
+  const meta = [p.category && 'category: ' + p.category, p.client && 'client: ' + p.client, p.year && 'year: ' + p.year].filter(Boolean);
+  app.innerHTML = `<section class="viewer" aria-label="${esc(p.title)}">
+    <h1 class="sr">${esc(p.title)}</h1>
+    <div class="track" id="track" tabindex="-1">
+      ${shots.map((s, i) => {
+        if (s.video) return `<figure class="shot vid"><div class="vframe"><iframe src="${esc(s.video)}" title="${esc(p.title)}, video" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></figure>`;
+        const c = s.cap || '';
+        const img = s.photo ? `<img src="${src(s.photo)}" alt="${esc(c || p.title + ', ' + (i + 1) + ' of ' + shots.length)}"${i > 1 ? ' loading="lazy"' : ''} decoding="async">` : ph(idx, 'shot');
+        return `<figure class="shot${c ? ' has-cap' : ''}">${img}${c ? `<figcaption>${esc(c)}</figcaption>` : ''}</figure>`;
+      }).join('')}
+    </div>
+    ${shots.length > 1 ? '<button class="zone prev" aria-label="Previous"></button><button class="zone next" aria-label="Next"></button>' : ''}
+    <div class="panel" id="panel" hidden>
+      ${meta.length ? `<p class="meta">${meta.map(esc).join('<br>')}</p>` : ''}
+      <div class="txt">${fmt(p.text)}</div>
+      ${projects.length > 1 ? `<p class="more"><a href="#${esc(prevP.slug)}">← <span class="lc">${esc(prevP.title)}</span></a><a href="#${esc(nextP.slug)}"><span class="lc">${esc(nextP.title)}</span> →</a></p>` : ''}
+    </div>
+    <div class="bar">
+      <button class="toggle" id="toggle" aria-expanded="false" aria-controls="panel"><span class="sign" aria-hidden="true"></span><span class="lc">${esc(p.title)}</span></button>
+      <span class="count" id="count">${shots.length > 1 ? `1 / ${shots.length}` : ''}</span>
+    </div>
+  </section>`;
+  const track = $('#track'), count = $('#count'), panel = $('#panel'), toggle = $('#toggle');
+  const viewer = app.querySelector('.viewer'), figs = [...track.children];
+  let cur = 0, raf = 0, shown = 0;
+  // Klik-zone za listanje se skrivaju dok je na ekranu video, da ne prekriju kontrole playera.
+  const onShot = () => {
+    viewer.classList.toggle('on-video', !!shots[cur].video);
+    if (shown !== cur) {
+      const f = figs[shown].querySelector('iframe');
+      if (f) f.src = f.src; // zaustavi video koji je otišao s ekrana
+      shown = cur;
+    }
+  };
+  const go = i => {
+    cur = (i + shots.length) % shots.length;
+    track.scrollTo({ left: cur * track.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      cur = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      if (shots.length > 1) count.textContent = `${cur + 1} / ${shots.length}`;
+      onShot();
+    });
+  });
+  onShot();
+  const ro = new ResizeObserver(() => { track.scrollLeft = cur * track.clientWidth; });
+  ro.observe(track);
+  const setPanel = open => { panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); };
+  toggle.addEventListener('click', () => setPanel(panel.hidden));
+  app.querySelector('.zone.prev')?.addEventListener('click', () => go(cur - 1));
+  app.querySelector('.zone.next')?.addEventListener('click', () => go(cur + 1));
+  const onKey = e => {
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+    if (e.key === 'Escape') setPanel(false);
+  };
+  document.addEventListener('keydown', onKey);
+  cleanup = () => { document.removeEventListener('keydown', onKey); ro.disconnect(); };
+}
+
+function info() {
+  setNav('info');
+  document.title = 'info – ' + (site.name || 'pozitiv');
+  const addr = [esc(site.name || 'pozitiv'), ...lines(site.address).map(esc)];
+  if (site.phone) addr.push('T – ' + esc(site.phone));
+  if (site.email) addr.push(`E – <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`);
+  if (site.facebook) addr.push(`<a href="${esc(site.facebook)}" rel="noopener">facebook</a>`);
+  app.innerHTML = `<section class="info">
+    <h1 class="sr">Info</h1>
+    <address>${addr.join('<br>')}</address>
+    ${site.sections.map(s => {
+      const ls = lines(s.text);
+      const isList = ls.length > 6 && ls.every(l => l.length < 44) && !/\n\s*\n/.test(s.text || '');
+      const body = isList ? ls.map(l => `<p>${esc(l)}</p>`).join('') : fmt(s.text);
+      return `<details><summary><span class="sign" aria-hidden="true"></span><span class="lc">${esc(s.title)}</span></summary><div class="txt${isList ? ' cols' : ''}">${body}</div></details>`;
+    }).join('')}
+    <div class="foot"><span>© ${new Date().getFullYear()} ${esc(site.name || 'pozitiv')}</span><span>photo and video, Zagreb</span></div>
+  </section>`;
+}
+
+function route() {
+  clearInterval(timer);
+  if (cleanup) { cleanup(); cleanup = null; }
+  window.scrollTo(0, 0);
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (!h || h === 'home') return home();
+  if (h === 'info') return info();
+  if (h === 'work') return work('all');
+  if (h.startsWith('work-')) return work(h.slice(5));
+  const p = projects.find(x => x.slug === h);
+  return p ? project(p) : work('all');
+}
+
+const header = $('#top');
+const hro = new ResizeObserver(() => document.documentElement.style.setProperty('--hd', header.offsetHeight + 'px'));
+hro.observe(header);
+
+const load = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+Promise.all([load('../data/site.json'), load('../data/projects.json')]).then(([s, p]) => {
+  site = s && typeof s === 'object' ? s : {};
+  site.slides = (Array.isArray(site.slides) ? site.slides : site.slides ? [site.slides] : []).filter(Boolean);
+  site.sections = Array.isArray(site.sections) ? site.sections.filter(x => x && x.title) : [];
+  const seen = new Set();
+  projects = (Array.isArray(p) ? p : []).filter(x => x && x.title).map(x => {
+    let slug = slugify(x.title), n = 2;
+    while (seen.has(slug)) slug = slugify(x.title) + '-' + n++;
+    seen.add(slug);
+    const photos = (Array.isArray(x.photos) ? x.photos : x.photos ? [x.photos] : []).filter(Boolean);
+    const vids = String(x.videos || '').split(/\s+/).map(toEmbed).filter(Boolean);
+    const videos = vids.map(v => v.embed);
+    const ytThumb = (vids.find(v => v.yt) || {}).yt;
+    const thumb = String(x.thumbnail || '').trim() || photos[0] || (ytThumb ? `https://i.ytimg.com/vi/${ytThumb}/hqdefault.jpg` : '');
+    return { ...x, slug, photos, videos, thumb, category: String(x.category || '').trim() };
+  });
+  cats = [...new Set(projects.map(x => x.category).filter(Boolean))];
+  if (site.name) $('#logo').textContent = site.name;
+  route();
+  addEventListener('hashchange', route);
+}).catch(() => {
+  app.innerHTML = '<p class="empty">The content could not be loaded. Please try again.</p>';
+});
+}
+</script>
+</body>
+</html>
